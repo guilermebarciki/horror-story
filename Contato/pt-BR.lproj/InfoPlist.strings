@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "A câmera é usada para exibir a experiência em realidade aumentada ao seu redor. As imagens não são gravadas nem enviadas.";
+"NSMicrophoneUsageDescription" = "O microfone é usado para ouvir você ler em voz alta a frase que inicia o contato. Nada é gravado.";
+"NSSpeechRecognitionUsageDescription" = "O reconhecimento de fala identifica a frase que você diz para iniciar o contato. Nenhuma gravação é armazenada.";
+"NSMotionUsageDescription" = "O movimento dos seus fones é usado para acompanhar a direção da sua cabeça e posicionar os sons ao seu redor.";

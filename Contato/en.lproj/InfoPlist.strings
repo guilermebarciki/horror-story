@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "The camera shows the augmented reality experience around you. Images are not recorded or sent anywhere.";
+"NSMicrophoneUsageDescription" = "The microphone listens for you to read aloud the phrase that starts the contact. Nothing is recorded.";
+"NSSpeechRecognitionUsageDescription" = "Speech recognition identifies the phrase you say to start the contact. No recordings are stored.";
+"NSMotionUsageDescription" = "Your headphones' motion is used to track where your head is pointing and place sounds around you.";

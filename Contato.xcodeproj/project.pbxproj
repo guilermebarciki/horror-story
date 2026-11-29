@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C0A000012A0000010000AA01 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = C0A000022A0000010000AA01 /* InfoPlist.strings */; };
 		0C0EF1372822AF560067416B /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0EF1362822AF560067416B /* AppDelegate.swift */; };
 		0C0EF1392822AF560067416B /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0EF1382822AF560067416B /* SceneDelegate.swift */; };
 		0C0EF13B2822AF560067416B /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0EF13A2822AF560067416B /* ViewController.swift */; };
@@ -51,6 +52,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		C0A000032A0000010000AA01 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		C0A000042A0000010000AA01 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		0C0EF1332822AF560067416B /* Contato.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Contato.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0C0EF1362822AF560067416B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		0C0EF1382822AF560067416B /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -158,6 +161,7 @@
 				0C0EF13F2822AF580067416B /* Assets.xcassets */,
 				0C0EF1412822AF580067416B /* LaunchScreen.storyboard */,
 				0C0EF1442822AF580067416B /* Info.plist */,
+				C0A000022A0000010000AA01 /* InfoPlist.strings */,
 			);
 			path = Contato;
 			sourceTree = "<group>";
@@ -310,6 +314,7 @@
 			knownRegions = (
 				en,
 				Base,
+				"pt-BR",
 			);
 			mainGroup = 0C0EF12A2822AF560067416B;
 			productRefGroup = 0C0EF1342822AF560067416B /* Products */;
@@ -347,6 +352,7 @@
 				B27E57D7283C66090078808E /* demo - eu conheço vc.mp3 in Resources */,
 				B21F17FD2833D15B0048D58D /* ruido.wav in Resources */,
 				0C0EF1432822AF580067416B /* LaunchScreen.storyboard in Resources */,
+				C0A000012A0000010000AA01 /* InfoPlist.strings in Resources */,
 				B21F17F828332E7E0048D58D /* zumbi.mp3 in Resources */,
 				B27E57D4283C66090078808E /* Espirito artomentado 4_1-MP3.mp3 in Resources */,
 				0C0EF1402822AF580067416B /* Assets.xcassets in Resources */,
@@ -383,6 +389,15 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXVariantGroup section */
+		C0A000022A0000010000AA01 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				C0A000032A0000010000AA01 /* en */,
+				C0A000042A0000010000AA01 /* pt-BR */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
 		0C0EF1412822AF580067416B /* LaunchScreen.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (
@@ -444,7 +459,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -498,7 +513,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -515,29 +530,31 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = L5C36X97NN;
+				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Contato/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Contato;
-				INFOPLIST_KEY_NSCameraUsageDescription = "necessario para ar";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "";
-				INFOPLIST_KEY_NSMotionUsageDescription = "necessario para rastrear cabeça";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "";
+				INFOPLIST_KEY_NSCameraUsageDescription = "A câmera é usada para exibir a experiência em realidade aumentada ao seu redor. As imagens não são gravadas nem enviadas.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "O microfone é usado para ouvir você ler em voz alta a frase que inicia o contato. Nada é gravado.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "O movimento dos seus fones é usado para acompanhar a direção da sua cabeça e posicionar os sons ao seu redor.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "O reconhecimento de fala identifica a frase que você diz para iniciar o contato. Nenhuma gravação é armazenada.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.kuma.Contato;
+				PRODUCT_BUNDLE_IDENTIFIER = com.guilermebarciki.Contato;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -548,29 +565,31 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = L5C36X97NN;
+				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Contato/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Contato;
-				INFOPLIST_KEY_NSCameraUsageDescription = "necessario para ar";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "";
-				INFOPLIST_KEY_NSMotionUsageDescription = "necessario para rastrear cabeça";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "";
+				INFOPLIST_KEY_NSCameraUsageDescription = "A câmera é usada para exibir a experiência em realidade aumentada ao seu redor. As imagens não são gravadas nem enviadas.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "O microfone é usado para ouvir você ler em voz alta a frase que inicia o contato. Nada é gravado.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "O movimento dos seus fones é usado para acompanhar a direção da sua cabeça e posicionar os sons ao seu redor.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "O reconhecimento de fala identifica a frase que você diz para iniciar o contato. Nenhuma gravação é armazenada.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.kuma.Contato;
+				PRODUCT_BUNDLE_IDENTIFIER = com.guilermebarciki.Contato;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
