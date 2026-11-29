@@ -10,14 +10,18 @@ import CoreImage
 import UIKit
 import ARKit
 
-class CameraView: ARView {
+class CameraView: ARView, ARSessionDelegate {
     private var filtersCIContext: CIContext?
     private lazy var filterHandler = CameraFilterHandler()
     var headTrackingManager: HeadTrackingManager?
-    let entityNames = ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9"]
-    var entities = [Entity]()
+    private(set) var entities = [Entity]()
+    private lazy var horrorScene = HorrorScene(arView: self)
+    private var hasStartedHorror = false
     
-    private var arCameraGeometryManager: ARCameraGeometryManager?
+    /// Chamado quando a sessão de AR falha (câmera indisponível, erro do sensor etc.).
+    var onSessionFailure: ((Error) -> Void)?
+    /// Chamado quando os modelos 3D da cena não puderam ser carregados.
+    var onSceneLoadFailure: (() -> Void)?
     
     override init(
         frame frameRect: CGRect,
@@ -31,10 +35,19 @@ class CameraView: ARView {
         )
         
         headTrackingManager = HeadTrackingManager(parentARView: self)
-        self.renderCallbacks.prepareWithDevice = { device in
-            self.filtersCIContext = CIContext(mtlDevice: device)
+        session.delegate = self
+        self.renderCallbacks.prepareWithDevice = { [weak self] device in
+            self?.filtersCIContext = CIContext(mtlDevice: device)
         }
-        self.renderCallbacks.postProcess = postProcessARViewFrames
+        self.renderCallbacks.postProcess = { [weak self] context in
+            self?.postProcessARViewFrames(context: context)
+        }
+        horrorScene.onLoadFailure = { [weak self] in
+            self?.onSceneLoadFailure?()
+        }
+        horrorScene.onStarted = { [weak self] in
+            self?.sceneDidStart()
+        }
     }
     
     @MainActor required dynamic init?(coder decoder: NSCoder) {
@@ -45,102 +58,94 @@ class CameraView: ARView {
         fatalError("init(frame:) has not been implemented")
     }
     
+    // MARK: - Ciclo de vida
+    
+    func startHeadTracking() {
+        headTrackingManager?.start()
+    }
+    
     func startHorror() {
-        loadScene()
+        guard !hasStartedHorror else { return }
+        hasStartedHorror = true
+        horrorScene.start()
     }
     
-    func applyOldFilm() {
-        if let _ = filterHandler.filtersToApply.first(where: { $0 == .sepiaTone }) {
-            return
-        }
-        if let _ = filterHandler.filtersToApply.first(where: { $0 == .darkScratches }) {
-            return
-        }
-        
-        filterHandler.filtersToApply.append(.sepiaTone)
-        filterHandler.filtersToApply.append(.darkScratches)
+    /// Libera tudo: cena, áudio, filtros, head tracking e sessão de AR.
+    func teardown() {
+        headTrackingManager?.stop()
+        horrorScene.stop()
+        removeAllFilters()
+        entities.removeAll()
+        hasStartedHorror = false
+        renderCallbacks.postProcess = nil
+        session.delegate = nil
+        session.pause()
+        scene.anchors.removeAll()
     }
     
-    func applyPixellate() {
-        if let _ = filterHandler.filtersToApply.first(where: { $0 == .pixellate }) {
-            return
-        }
-        
-        filterHandler.filtersToApply.append(.pixellate)
+    /// Pausa o que não deve rodar com o app inativo.
+    func pauseExperience() {
+        headTrackingManager?.stop()
     }
     
-    func applyGlitch() {
-        if let _ = filterHandler.filtersToApply.first(where: { $0 == .colorGlitch }) {
-            return
-        }
-        
-        filterHandler.filtersToApply.append(.colorGlitch)
+    func resumeExperience() {
+        headTrackingManager?.start()
     }
     
-    func applyInverter() {
-        if let _ = filterHandler.filtersToApply.first(where: { $0 == .colorInvert }) {
-            return
+    private func sceneDidStart() {
+        entities = horrorScene.ghosts
+        for entity in entities {
+            changeEntityColor(entity, color: UIColor(red: 0, green: 0, blue: 0, alpha: 0.25))
         }
-        
-        filterHandler.filtersToApply.append(.colorInvert)
     }
     
-    func applyBlink() {
-        if let _ = filterHandler.filtersToApply.first(where: { $0 == .blink }) {
-            return
-        }
-        
-        filterHandler.filtersToApply.append(.blink)
+    // MARK: - ARSessionDelegate
+    
+    func session(_ session: ARSession, didFailWithError error: Error) {
+        onSessionFailure?(error)
     }
     
-    func applyNegativeBlink() {
-        if let _ = filterHandler.filtersToApply.first(where: { $0 == .negativeBlink }) {
-            return
-        }
-        
-        filterHandler.filtersToApply.append(.negativeBlink)
+    func sessionWasInterrupted(_ session: ARSession) {
+        headTrackingManager?.stop()
     }
     
-    func applyRedIncrease() {
-        if let _ = filterHandler.filtersToApply.first(where: { $0 == .redIncrease }) {
-            return
-        }
-        
-        filterHandler.filtersToApply.append(.redIncrease)
+    func sessionInterruptionEnded(_ session: ARSession) {
+        headTrackingManager?.start()
     }
+    
+    // MARK: - Filtros
+    
+    private func addFilters(_ filters: [CameraFilterHandler.Filters]) {
+        for filter in filters where !filterHandler.filtersToApply.contains(filter) {
+            filterHandler.filtersToApply.append(filter)
+        }
+    }
+    
+    func applyOldFilm() { addFilters([.sepiaTone, .darkScratches]) }
+    func applyPixellate() { addFilters([.pixellate]) }
+    func applyGlitch() { addFilters([.colorGlitch]) }
+    func applyInverter() { addFilters([.colorInvert]) }
+    func applyBlink() { addFilters([.blink]) }
+    func applyNegativeBlink() { addFilters([.negativeBlink]) }
+    func applyRedIncrease() { addFilters([.redIncrease]) }
     
     func removeAllFilters() {
         filterHandler.filtersToApply = []
+        filterHandler.intensity = 0
     }
     
-    func loadScene() {
-        do {
-            let boxAnchor = try HorrorSceneTest.loadBox()
-            self.scene.anchors.append(boxAnchor)
-            
-        } catch {
-            // handle error
-        }
-        
-        for entityName in entityNames {
-            guard let entity = self.scene.findEntity(named: entityName) else {
-                print("kumaEntity not found")
-                return
-            }
-            
-            changeEntityColor(entity, color: UIColor.init(red: 0, green: 0, blue: 0, alpha: 0.25))
-            entities.append(entity)
-        }
-    }
+    // MARK: - Pós-processamento
     
     private func postProcessARViewFrames(context: ARView.PostProcessContext) {
-        if let currentFrame = self.session.currentFrame {
+        if let currentFrame = self.session.currentFrame, !entities.isEmpty {
             let distanceManager = DistanceIntensityManager(camera: currentFrame.camera, entities: entities)
             filterHandler.intensity = CGFloat(distanceManager.getHighestValue())
         }
         
-        guard let frameImage = CIImage(mtlTexture: context.sourceColorTexture) else {
-            fatalError("Unable to create a CIImage from sourceColorTexture.")
+        // Sem CIImage/CIContext o quadro segue sem filtro, em vez de derrubar o app.
+        guard let ciContext = self.filtersCIContext,
+              let frameImage = CIImage(mtlTexture: context.sourceColorTexture) else {
+            return
         }
         
         let filteredImage = filterHandler.applyFilter(image: frameImage)
@@ -152,10 +157,6 @@ class CameraView: ARView {
         )
         destination.isFlipped = false
         
-        guard let ciContext = self.filtersCIContext else {
-            fatalError("Error in setup of ciContext.")
-        }
-        
         _ = try? ciContext.startTask(toRender: filteredImage, to: destination)
     }
     
@@ -166,13 +167,8 @@ class CameraView: ARView {
             entity.model?.materials = [newMaterial]
         }
         
-        if entity.children.isEmpty {
-            return
-        }
-        
         entity.children.forEach({ childEntity in
             changeEntityColor(childEntity, color: color)
         })
     }
 }
-

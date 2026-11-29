@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D0A000012A0000020000BB01 /* HorrorScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A000022A0000020000BB01 /* HorrorScene.swift */; };
+		D0A000032A0000020000BB01 /* Ghost_3d-inktober2019.usdz in Resources */ = {isa = PBXBuildFile; fileRef = D0A000042A0000020000BB01 /* Ghost_3d-inktober2019.usdz */; };
+		D0A000052A0000020000BB01 /* Audio 20_1.wav in Resources */ = {isa = PBXBuildFile; fileRef = D0A000062A0000020000BB01 /* Audio 20_1.wav */; };
 		C0A000012A0000010000AA01 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = C0A000022A0000010000AA01 /* InfoPlist.strings */; };
 		0C0EF1372822AF560067416B /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0EF1362822AF560067416B /* AppDelegate.swift */; };
 		0C0EF1392822AF560067416B /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0EF1382822AF560067416B /* SceneDelegate.swift */; };
@@ -24,26 +27,13 @@
 		0CB34C10283321860046F4DC /* SpeechRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB34C0F283321860046F4DC /* SpeechRecognizer.swift */; };
 		0CB34C132833CCDF0046F4DC /* NoiseSoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB34C122833CCDF0046F4DC /* NoiseSoundPlayer.swift */; };
 		B213EA09283668920099BF6D /* CameraView+HeadTracking.swift in Sources */ = {isa = PBXBuildFile; fileRef = B213EA08283668920099BF6D /* CameraView+HeadTracking.swift */; };
-		B21F179A2831CAB00048D58D /* som1.wav in Resources */ = {isa = PBXBuildFile; fileRef = B21F17992831CAB00048D58D /* som1.wav */; };
-		B21F17A0283297930048D58D /* HorrorSceneTest.rcproject in Sources */ = {isa = PBXBuildFile; fileRef = B21F179F2832978B0048D58D /* HorrorSceneTest.rcproject */; };
-		B21F17F428332E7E0048D58D /* cala boca eu te odeio.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B21F17EE28332E7C0048D58D /* cala boca eu te odeio.mp3 */; };
-		B21F17F528332E7E0048D58D /* bebe curto.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B21F17EF28332E7C0048D58D /* bebe curto.mp3 */; };
 		B21F17F628332E7E0048D58D /* respiracao.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B21F17F028332E7D0048D58D /* respiracao.mp3 */; };
-		B21F17F728332E7E0048D58D /* bebe chorando.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B21F17F128332E7D0048D58D /* bebe chorando.mp3 */; };
-		B21F17F828332E7E0048D58D /* zumbi.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B21F17F228332E7D0048D58D /* zumbi.mp3 */; };
-		B21F17F928332E7E0048D58D /* nooooo.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B21F17F328332E7E0048D58D /* nooooo.mp3 */; };
 		B21F17FD2833D15B0048D58D /* ruido.wav in Resources */ = {isa = PBXBuildFile; fileRef = B21F17FC2833D15B0048D58D /* ruido.wav */; };
-		B27E57D2283C66090078808E /* Espirito artomentado 1_1-MP3.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B27E57C5283C66070078808E /* Espirito artomentado 1_1-MP3.mp3 */; };
-		B27E57D3283C66090078808E /* Espirito artomentado 3_1-MP3.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B27E57C6283C66070078808E /* Espirito artomentado 3_1-MP3.mp3 */; };
 		B27E57D4283C66090078808E /* Espirito artomentado 4_1-MP3.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B27E57C7283C66070078808E /* Espirito artomentado 4_1-MP3.mp3 */; };
-		B27E57D5283C66090078808E /* Espirito artomentado 2_1-MP3.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B27E57C8283C66070078808E /* Espirito artomentado 2_1-MP3.mp3 */; };
-		B27E57D6283C66090078808E /* Espirito artomentado 5_1-MP3.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B27E57C9283C66070078808E /* Espirito artomentado 5_1-MP3.mp3 */; };
 		B27E57D7283C66090078808E /* demo - eu conheço vc.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B27E57CA283C66080078808E /* demo - eu conheço vc.mp3 */; };
 		B27E57D8283C66090078808E /* demo -  vc é meu.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B27E57CB283C66080078808E /* demo -  vc é meu.mp3 */; };
 		B27E57D9283C66090078808E /* Espirito artomentado 7_1-MP3.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B27E57CC283C66080078808E /* Espirito artomentado 7_1-MP3.mp3 */; };
 		B27E57DA283C66090078808E /* semi consciente 1_1-MP3.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B27E57CD283C66080078808E /* semi consciente 1_1-MP3.mp3 */; };
-		B27E57DB283C66090078808E /* semi consciente 2_1-MP3.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B27E57CE283C66080078808E /* semi consciente 2_1-MP3.mp3 */; };
-		B27E57DC283C66090078808E /* semi consciente 5_1-MP3.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B27E57CF283C66080078808E /* semi consciente 5_1-MP3.mp3 */; };
 		B27E57DD283C66090078808E /* demo - eu sei onde vc mora.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B27E57D0283C66090078808E /* demo - eu sei onde vc mora.mp3 */; };
 		B27E57DF283C66A30078808E /* Espirito artomentado 2_1.wav in Resources */ = {isa = PBXBuildFile; fileRef = B27E57DE283C66A30078808E /* Espirito artomentado 2_1.wav */; };
 		B27E57E3283C6F1C0078808E /* Espirito artomentado 1_1.wav in Resources */ = {isa = PBXBuildFile; fileRef = B27E57E2283C6F1C0078808E /* Espirito artomentado 1_1.wav */; };
@@ -52,6 +42,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		D0A000022A0000020000BB01 /* HorrorScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HorrorScene.swift; sourceTree = "<group>"; };
+		D0A000042A0000020000BB01 /* Ghost_3d-inktober2019.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = "Ghost_3d-inktober2019.usdz"; sourceTree = "<group>"; };
+		D0A000062A0000020000BB01 /* Audio 20_1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Audio 20_1.wav"; sourceTree = "<group>"; };
 		C0A000032A0000010000AA01 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		C0A000042A0000010000AA01 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		0C0EF1332822AF560067416B /* Contato.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Contato.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -72,26 +65,13 @@
 		0CB34C0F283321860046F4DC /* SpeechRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognizer.swift; sourceTree = "<group>"; };
 		0CB34C122833CCDF0046F4DC /* NoiseSoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoiseSoundPlayer.swift; sourceTree = "<group>"; };
 		B213EA08283668920099BF6D /* CameraView+HeadTracking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CameraView+HeadTracking.swift"; sourceTree = "<group>"; };
-		B21F17992831CAB00048D58D /* som1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = som1.wav; sourceTree = "<group>"; };
-		B21F179F2832978B0048D58D /* HorrorSceneTest.rcproject */ = {isa = PBXFileReference; lastKnownFileType = file.rcproject; path = HorrorSceneTest.rcproject; sourceTree = "<group>"; };
-		B21F17EE28332E7C0048D58D /* cala boca eu te odeio.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "cala boca eu te odeio.mp3"; sourceTree = "<group>"; };
-		B21F17EF28332E7C0048D58D /* bebe curto.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "bebe curto.mp3"; sourceTree = "<group>"; };
 		B21F17F028332E7D0048D58D /* respiracao.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = respiracao.mp3; sourceTree = "<group>"; };
-		B21F17F128332E7D0048D58D /* bebe chorando.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "bebe chorando.mp3"; sourceTree = "<group>"; };
-		B21F17F228332E7D0048D58D /* zumbi.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = zumbi.mp3; sourceTree = "<group>"; };
-		B21F17F328332E7E0048D58D /* nooooo.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = nooooo.mp3; sourceTree = "<group>"; };
 		B21F17FC2833D15B0048D58D /* ruido.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = ruido.wav; sourceTree = "<group>"; };
-		B27E57C5283C66070078808E /* Espirito artomentado 1_1-MP3.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "Espirito artomentado 1_1-MP3.mp3"; sourceTree = "<group>"; };
-		B27E57C6283C66070078808E /* Espirito artomentado 3_1-MP3.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "Espirito artomentado 3_1-MP3.mp3"; sourceTree = "<group>"; };
 		B27E57C7283C66070078808E /* Espirito artomentado 4_1-MP3.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "Espirito artomentado 4_1-MP3.mp3"; sourceTree = "<group>"; };
-		B27E57C8283C66070078808E /* Espirito artomentado 2_1-MP3.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "Espirito artomentado 2_1-MP3.mp3"; sourceTree = "<group>"; };
-		B27E57C9283C66070078808E /* Espirito artomentado 5_1-MP3.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "Espirito artomentado 5_1-MP3.mp3"; sourceTree = "<group>"; };
 		B27E57CA283C66080078808E /* demo - eu conheço vc.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "demo - eu conheço vc.mp3"; sourceTree = "<group>"; };
 		B27E57CB283C66080078808E /* demo -  vc é meu.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "demo -  vc é meu.mp3"; sourceTree = "<group>"; };
 		B27E57CC283C66080078808E /* Espirito artomentado 7_1-MP3.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "Espirito artomentado 7_1-MP3.mp3"; sourceTree = "<group>"; };
 		B27E57CD283C66080078808E /* semi consciente 1_1-MP3.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "semi consciente 1_1-MP3.mp3"; sourceTree = "<group>"; };
-		B27E57CE283C66080078808E /* semi consciente 2_1-MP3.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "semi consciente 2_1-MP3.mp3"; sourceTree = "<group>"; };
-		B27E57CF283C66080078808E /* semi consciente 5_1-MP3.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "semi consciente 5_1-MP3.mp3"; sourceTree = "<group>"; };
 		B27E57D0283C66090078808E /* demo - eu sei onde vc mora.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "demo - eu sei onde vc mora.mp3"; sourceTree = "<group>"; };
 		B27E57DE283C66A30078808E /* Espirito artomentado 2_1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Espirito artomentado 2_1.wav"; sourceTree = "<group>"; };
 		B27E57E2283C6F1C0078808E /* Espirito artomentado 1_1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Espirito artomentado 1_1.wav"; sourceTree = "<group>"; };
@@ -110,6 +90,16 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		D0A000072A0000020000BB01 /* Scene */ = {
+			isa = PBXGroup;
+			children = (
+				D0A000022A0000020000BB01 /* HorrorScene.swift */,
+				D0A000042A0000020000BB01 /* Ghost_3d-inktober2019.usdz */,
+				D0A000062A0000020000BB01 /* Audio 20_1.wav */,
+			);
+			path = Scene;
+			sourceTree = "<group>";
+		};
 		0C0EF12A2822AF560067416B = {
 			isa = PBXGroup;
 			children = (
@@ -130,34 +120,22 @@
 			isa = PBXGroup;
 			children = (
 				B2F25909283B028A0087F4C3 /* Scenes */,
+				D0A000072A0000020000BB01 /* Scene */,
 				0CB34C09283320D80046F4DC /* Utils */,
 				0CA09268282BE4E9005F63FB /* Components */,
 				0C0EF1362822AF560067416B /* AppDelegate.swift */,
 				0C0EF1382822AF560067416B /* SceneDelegate.swift */,
 				0C0EF13A2822AF560067416B /* ViewController.swift */,
-				B21F179F2832978B0048D58D /* HorrorSceneTest.rcproject */,
-				B21F17992831CAB00048D58D /* som1.wav */,
-				B21F17F128332E7D0048D58D /* bebe chorando.mp3 */,
-				B21F17EF28332E7C0048D58D /* bebe curto.mp3 */,
-				B21F17EE28332E7C0048D58D /* cala boca eu te odeio.mp3 */,
-				B21F17F328332E7E0048D58D /* nooooo.mp3 */,
 				B21F17F028332E7D0048D58D /* respiracao.mp3 */,
 				B27E57CB283C66080078808E /* demo -  vc é meu.mp3 */,
 				B27E57CA283C66080078808E /* demo - eu conheço vc.mp3 */,
 				B27E57E2283C6F1C0078808E /* Espirito artomentado 1_1.wav */,
 				B27E57D0283C66090078808E /* demo - eu sei onde vc mora.mp3 */,
 				B27E57DE283C66A30078808E /* Espirito artomentado 2_1.wav */,
-				B27E57C5283C66070078808E /* Espirito artomentado 1_1-MP3.mp3 */,
-				B27E57C8283C66070078808E /* Espirito artomentado 2_1-MP3.mp3 */,
-				B27E57C6283C66070078808E /* Espirito artomentado 3_1-MP3.mp3 */,
 				B27E57C7283C66070078808E /* Espirito artomentado 4_1-MP3.mp3 */,
-				B27E57C9283C66070078808E /* Espirito artomentado 5_1-MP3.mp3 */,
 				B27E57CC283C66080078808E /* Espirito artomentado 7_1-MP3.mp3 */,
 				B27E57CD283C66080078808E /* semi consciente 1_1-MP3.mp3 */,
-				B27E57CE283C66080078808E /* semi consciente 2_1-MP3.mp3 */,
-				B27E57CF283C66080078808E /* semi consciente 5_1-MP3.mp3 */,
 				B21F17FC2833D15B0048D58D /* ruido.wav */,
-				B21F17F228332E7D0048D58D /* zumbi.mp3 */,
 				0C0EF13F2822AF580067416B /* Assets.xcassets */,
 				0C0EF1412822AF580067416B /* LaunchScreen.storyboard */,
 				0C0EF1442822AF580067416B /* Info.plist */,
@@ -332,28 +310,18 @@
 			buildActionMask = 2147483647;
 			files = (
 				B27E57E3283C6F1C0078808E /* Espirito artomentado 1_1.wav in Resources */,
-				B21F17F528332E7E0048D58D /* bebe curto.mp3 in Resources */,
 				B21F17F628332E7E0048D58D /* respiracao.mp3 in Resources */,
-				B27E57D2283C66090078808E /* Espirito artomentado 1_1-MP3.mp3 in Resources */,
 				B27E57D8283C66090078808E /* demo -  vc é meu.mp3 in Resources */,
-				B21F17F428332E7E0048D58D /* cala boca eu te odeio.mp3 in Resources */,
 				B27E57DD283C66090078808E /* demo - eu sei onde vc mora.mp3 in Resources */,
-				B21F17F728332E7E0048D58D /* bebe chorando.mp3 in Resources */,
 				B27E57D9283C66090078808E /* Espirito artomentado 7_1-MP3.mp3 in Resources */,
-				B21F179A2831CAB00048D58D /* som1.wav in Resources */,
-				B27E57DC283C66090078808E /* semi consciente 5_1-MP3.mp3 in Resources */,
 				B27E57DA283C66090078808E /* semi consciente 1_1-MP3.mp3 in Resources */,
-				B27E57D3283C66090078808E /* Espirito artomentado 3_1-MP3.mp3 in Resources */,
-				B21F17F928332E7E0048D58D /* nooooo.mp3 in Resources */,
-				B27E57DB283C66090078808E /* semi consciente 2_1-MP3.mp3 in Resources */,
 				B27E57DF283C66A30078808E /* Espirito artomentado 2_1.wav in Resources */,
-				B27E57D5283C66090078808E /* Espirito artomentado 2_1-MP3.mp3 in Resources */,
-				B27E57D6283C66090078808E /* Espirito artomentado 5_1-MP3.mp3 in Resources */,
 				B27E57D7283C66090078808E /* demo - eu conheço vc.mp3 in Resources */,
 				B21F17FD2833D15B0048D58D /* ruido.wav in Resources */,
 				0C0EF1432822AF580067416B /* LaunchScreen.storyboard in Resources */,
+				D0A000032A0000020000BB01 /* Ghost_3d-inktober2019.usdz in Resources */,
+				D0A000052A0000020000BB01 /* Audio 20_1.wav in Resources */,
 				C0A000012A0000010000AA01 /* InfoPlist.strings in Resources */,
-				B21F17F828332E7E0048D58D /* zumbi.mp3 in Resources */,
 				B27E57D4283C66090078808E /* Espirito artomentado 4_1-MP3.mp3 in Resources */,
 				0C0EF1402822AF580067416B /* Assets.xcassets in Resources */,
 			);
@@ -369,6 +337,7 @@
 				0C0EF13B2822AF560067416B /* ViewController.swift in Sources */,
 				0CB34BE12832C75F0046F4DC /* RealityKit+.swift in Sources */,
 				0C0EF1372822AF560067416B /* AppDelegate.swift in Sources */,
+				D0A000012A0000020000BB01 /* HorrorScene.swift in Sources */,
 				0CB34C082833178A0046F4DC /* CameraView.swift in Sources */,
 				0C4CDFED283BBE7F00A7D670 /* StoryProgress.swift in Sources */,
 				0C4CDFE6283830B300A7D670 /* UIControl+.swift in Sources */,
@@ -382,7 +351,6 @@
 				B213EA09283668920099BF6D /* CameraView+HeadTracking.swift in Sources */,
 				0C4CDFE42837DD0100A7D670 /* OnboardingWarningView.swift in Sources */,
 				B2F2590B283B02B90087F4C3 /* HeadphoneOnboardingView.swift in Sources */,
-				B21F17A0283297930048D58D /* HorrorSceneTest.rcproject in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
