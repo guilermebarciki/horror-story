@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E0A0000201A0000030CC01 /* FullScreenMessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A0000202A0000030CC01 /* FullScreenMessageView.swift */; };
+		E0A0000101A0000030CC01 /* PermissionsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A0000102A0000030CC01 /* PermissionsManager.swift */; };
 		D0A000012A0000020000BB01 /* HorrorScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A000022A0000020000BB01 /* HorrorScene.swift */; };
 		D0A000032A0000020000BB01 /* Ghost_3d-inktober2019.usdz in Resources */ = {isa = PBXBuildFile; fileRef = D0A000042A0000020000BB01 /* Ghost_3d-inktober2019.usdz */; };
 		D0A000052A0000020000BB01 /* Audio 20_1.wav in Resources */ = {isa = PBXBuildFile; fileRef = D0A000062A0000020000BB01 /* Audio 20_1.wav */; };
@@ -42,6 +44,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		E0A0000202A0000030CC01 /* FullScreenMessageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullScreenMessageView.swift; sourceTree = "<group>"; };
+		E0A0000102A0000030CC01 /* PermissionsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsManager.swift; sourceTree = "<group>"; };
 		D0A000022A0000020000BB01 /* HorrorScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HorrorScene.swift; sourceTree = "<group>"; };
 		D0A000042A0000020000BB01 /* Ghost_3d-inktober2019.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = "Ghost_3d-inktober2019.usdz"; sourceTree = "<group>"; };
 		D0A000062A0000020000BB01 /* Audio 20_1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Audio 20_1.wav"; sourceTree = "<group>"; };
@@ -90,6 +94,22 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		E0A0000203A0000030CC01 /* FullScreenMessageView */ = {
+			isa = PBXGroup;
+			children = (
+				E0A0000202A0000030CC01 /* FullScreenMessageView.swift */,
+			);
+			path = FullScreenMessageView;
+			sourceTree = "<group>";
+		};
+		E0A0000103A0000030CC01 /* PermissionsManager */ = {
+			isa = PBXGroup;
+			children = (
+				E0A0000102A0000030CC01 /* PermissionsManager.swift */,
+			);
+			path = PermissionsManager;
+			sourceTree = "<group>";
+		};
 		D0A000072A0000020000BB01 /* Scene */ = {
 			isa = PBXGroup;
 			children = (
@@ -180,6 +200,7 @@
 		0CA09268282BE4E9005F63FB /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				E0A0000203A0000030CC01 /* FullScreenMessageView */,
 				0CB34C062833177B0046F4DC /* CameraView */,
 				0C4CDFE12837DCE100A7D670 /* OnboardingWarningView */,
 				0C4CDFE8283B0A0F00A7D670 /* StoryTextOverlayView */,
@@ -199,6 +220,7 @@
 		0CB34C09283320D80046F4DC /* Utils */ = {
 			isa = PBXGroup;
 			children = (
+				E0A0000103A0000030CC01 /* PermissionsManager */,
 				0C4CDFEB283BBE7300A7D670 /* StoryProgress */,
 				0C4CDFDB2837C53D00A7D670 /* ARCameraGeometryManager */,
 				0CB34C112833CCBD0046F4DC /* NoiseSoundPlayer */,
@@ -337,6 +359,8 @@
 				0C0EF13B2822AF560067416B /* ViewController.swift in Sources */,
 				0CB34BE12832C75F0046F4DC /* RealityKit+.swift in Sources */,
 				0C0EF1372822AF560067416B /* AppDelegate.swift in Sources */,
+				E0A0000201A0000030CC01 /* FullScreenMessageView.swift in Sources */,
+				E0A0000101A0000030CC01 /* PermissionsManager.swift in Sources */,
 				D0A000012A0000020000BB01 /* HorrorScene.swift in Sources */,
 				0CB34C082833178A0046F4DC /* CameraView.swift in Sources */,
 				0C4CDFED283BBE7F00A7D670 /* StoryProgress.swift in Sources */,

@@ -8,76 +8,212 @@
 import Speech
 import AVFoundation
 
-protocol SpeechRecognizerDelegate {
+protocol SpeechRecognizerDelegate: AnyObject {
+    /// Transcrição parcial ou final do que o usuário está falando (thread principal).
     func speechCallback(speech: String)
+    /// O reconhecimento não pôde começar ou continuar (thread principal).
+    func speechRecognizerDidFail(_ failure: SpeechRecognizer.Failure)
 }
 
-class SpeechRecognizer {
+class SpeechRecognizer: NSObject, SFSpeechRecognizerDelegate {
+    enum Failure: Error {
+        /// Reconhecedor de pt-BR inexistente ou indisponível neste aparelho/momento.
+        case recognizerUnavailable
+        /// Sem entrada de áudio utilizável (microfone ocupado ou inexistente).
+        case noMicrophoneInput
+        /// Falha ao configurar a sessão de áudio ou iniciar o motor de áudio.
+        case audioFailure(Error)
+        /// O reconhecimento caiu repetidas vezes seguidas.
+        case tooManyFailures
+    }
+    
     // MARK: Properties
-    private let speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: "pt-BR"))!
+    private let speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: "pt-BR"))
     private var recognitionRequest: SFSpeechAudioBufferRecognitionRequest?
     private var recognitionTask: SFSpeechRecognitionTask?
-    let audioEngine = AVAudioEngine()
+    private let audioEngine = AVAudioEngine()
+    private weak var delegate: SpeechRecognizerDelegate?
+    private var shouldListen = false
+    private var consecutiveFailures = 0
+    private let maxConsecutiveFailures = 5
     
-    private var delegate: SpeechRecognizerDelegate!
+    var isListening: Bool { shouldListen }
+    
+    /// `true` quando o reconhecimento roda no aparelho. Se o iOS não tiver o modelo de pt-BR
+    /// offline, o app usa o reconhecimento padrão da Apple (exige internet).
+    var usesOnDeviceRecognition: Bool {
+        speechRecognizer?.supportsOnDeviceRecognition ?? false
+    }
     
     init(delegate: SpeechRecognizerDelegate) {
         self.delegate = delegate
+        super.init()
+        speechRecognizer?.delegate = self
+        
+        let center = NotificationCenter.default
+        center.addObserver(
+            self,
+            selector: #selector(audioSessionInterrupted(_:)),
+            name: AVAudioSession.interruptionNotification,
+            object: nil
+        )
+        center.addObserver(
+            self,
+            selector: #selector(audioEngineConfigurationChanged),
+            name: .AVAudioEngineConfigurationChange,
+            object: audioEngine
+        )
     }
     
-    func startRecording() throws {
-        // Cancel the previous task if it's running.
-        recognitionTask?.cancel()
-        self.recognitionTask = nil
+    deinit {
+        NotificationCenter.default.removeObserver(self)
+        stop()
+    }
+    
+    // MARK: Controle
+    
+    func start() {
+        guard !shouldListen else { return }
+        shouldListen = true
+        consecutiveFailures = 0
+        beginSession()
+    }
+    
+    func stop() {
+        shouldListen = false
+        endSession()
+    }
+    
+    // MARK: Sessão de reconhecimento
+    
+    private func beginSession() {
+        endSession()
+        guard shouldListen else { return }
         
-        // Configure the audio session for the app.
-        let audioSession = AVAudioSession.sharedInstance()
-        try audioSession.setCategory(.playAndRecord, mode: .default, options: .allowBluetoothA2DP)
-        try audioSession.setActive(true, options: .notifyOthersOnDeactivation)
+        guard let speechRecognizer = speechRecognizer, speechRecognizer.isAvailable else {
+            fail(.recognizerUnavailable)
+            return
+        }
+        
+        do {
+            let audioSession = AVAudioSession.sharedInstance()
+            try audioSession.setCategory(
+                .playAndRecord,
+                mode: .default,
+                options: [.defaultToSpeaker, .allowBluetoothA2DP]
+            )
+            try audioSession.setActive(true, options: .notifyOthersOnDeactivation)
+        } catch {
+            fail(.audioFailure(error))
+            return
+        }
+        
         let inputNode = audioEngine.inputNode
-
-        // Create and configure the speech recognition request.
-        recognitionRequest = SFSpeechAudioBufferRecognitionRequest()
-        guard let recognitionRequest = recognitionRequest else {
-            fatalError("Unable to create a SFSpeechAudioBufferRecognitionRequest object")
-        }
-        recognitionRequest.shouldReportPartialResults = true
-        recognitionRequest.requiresOnDeviceRecognition = true
-        
-        // Create a recognition task for the speech recognition session.
-        // Keep a reference to the task so that it can be canceled.
-        recognitionTask = speechRecognizer.recognitionTask(with: recognitionRequest) { [self] result, error in
-            if error != nil {
-                print("** ERROR in recognitionTask")
-                
-                // Stop recognizing speech if there is a problem.
-                self.audioEngine.stop()
-                inputNode.removeTap(onBus: 0)
-                self.recognitionRequest = nil
-                self.recognitionTask = nil
-            }
-            
-            //Result
-            guard let result = result else {
-                print("No result found")
-                return
-            }
-            
-//            print("Text \(result.bestTranscription.formattedString)")
-            self.delegate.speechCallback(speech: result.bestTranscription.formattedString)
-        }
-
-        // Configure the microphone input.
         let recordingFormat = inputNode.outputFormat(forBus: 0)
-        inputNode.installTap(
-            onBus: 0,
-            bufferSize: 1024,
-            format: recordingFormat
-        ) { (buffer: AVAudioPCMBuffer, when: AVAudioTime) in
-            self.recognitionRequest?.append(buffer)
+        guard recordingFormat.sampleRate > 0, recordingFormat.channelCount > 0 else {
+            fail(.noMicrophoneInput)
+            return
+        }
+        
+        let request = SFSpeechAudioBufferRecognitionRequest()
+        request.shouldReportPartialResults = true
+        request.requiresOnDeviceRecognition = speechRecognizer.supportsOnDeviceRecognition
+        recognitionRequest = request
+        
+        recognitionTask = speechRecognizer.recognitionTask(with: request) { [weak self] result, error in
+            let transcript = result?.bestTranscription.formattedString
+            let isFinal = result?.isFinal ?? false
+            DispatchQueue.main.async {
+                self?.handleRecognition(
+                    request: request,
+                    transcript: transcript,
+                    ended: isFinal || error != nil
+                )
+            }
+        }
+        
+        inputNode.removeTap(onBus: 0)
+        inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { [weak request] buffer, _ in
+            request?.append(buffer)
         }
         
         audioEngine.prepare()
-        try audioEngine.start()
+        do {
+            try audioEngine.start()
+        } catch {
+            fail(.audioFailure(error))
+        }
+    }
+    
+    private func endSession() {
+        if audioEngine.isRunning {
+            audioEngine.stop()
+        }
+        audioEngine.inputNode.removeTap(onBus: 0)
+        recognitionRequest?.endAudio()
+        recognitionTask?.cancel()
+        recognitionRequest = nil
+        recognitionTask = nil
+    }
+    
+    private func handleRecognition(request: SFSpeechAudioBufferRecognitionRequest, transcript: String?, ended: Bool) {
+        // Ignora respostas de sessões antigas (já canceladas ou reiniciadas).
+        guard request === recognitionRequest, shouldListen else { return }
+        
+        if let transcript = transcript {
+            consecutiveFailures = 0
+            delegate?.speechCallback(speech: transcript)
+        }
+        
+        guard ended else { return }
+        // O reconhecedor encerra a tarefa sozinho (silêncio, limite de tempo): recomeça.
+        consecutiveFailures += 1
+        guard consecutiveFailures <= maxConsecutiveFailures else {
+            fail(.tooManyFailures)
+            return
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
+            guard let self = self, self.shouldListen else { return }
+            self.beginSession()
+        }
+    }
+    
+    private func fail(_ failure: Failure) {
+        shouldListen = false
+        endSession()
+        DispatchQueue.main.async { [weak self] in
+            self?.delegate?.speechRecognizerDidFail(failure)
+        }
+    }
+    
+    // MARK: Interrupções
+    
+    @objc private func audioSessionInterrupted(_ notification: Notification) {
+        guard let rawType = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+              let type = AVAudioSession.InterruptionType(rawValue: rawType) else { return }
+        
+        switch type {
+        case .began:
+            if shouldListen { endSession() }
+        case .ended:
+            if shouldListen { DispatchQueue.main.async { [weak self] in self?.beginSession() } }
+        @unknown default:
+            break
+        }
+    }
+    
+    @objc private func audioEngineConfigurationChanged() {
+        // Fones conectados/desconectados mudam o formato do microfone.
+        guard shouldListen else { return }
+        DispatchQueue.main.async { [weak self] in self?.beginSession() }
+    }
+    
+    // MARK: SFSpeechRecognizerDelegate
+    
+    func speechRecognizer(_ speechRecognizer: SFSpeechRecognizer, availabilityDidChange available: Bool) {
+        guard !available, shouldListen else { return }
+        DispatchQueue.main.async { [weak self] in
+            self?.fail(.recognizerUnavailable)
+        }
     }
 }

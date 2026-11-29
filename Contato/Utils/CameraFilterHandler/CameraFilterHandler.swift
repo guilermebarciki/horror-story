@@ -77,7 +77,6 @@ class CameraFilterHandler {
         filter.inputImage = image
         
         guard let outputImage = filter.outputImage else {
-            print("Error applying SepiaToneFilter")
             return CIImage()
         }
         
@@ -103,7 +102,6 @@ class CameraFilterHandler {
         darkeningFilter.biasVector = darkenBias
         
         guard let randomScratches = darkeningFilter.outputImage else {
-            print("Error generating randomScratches")
             return CIImage()
         }
         
@@ -111,7 +109,6 @@ class CameraFilterHandler {
         grayscaleFilter.inputImage = randomScratches
         
         guard let darkScratches = grayscaleFilter.outputImage else {
-            print("Error generating darkScratches")
             return CIImage()
         }
         
@@ -120,7 +117,6 @@ class CameraFilterHandler {
         oldFilmCompositor.backgroundImage = image
         
         guard let oldFilmImage = oldFilmCompositor.outputImage else {
-            print("Error genearting oldFilmImage")
             return CIImage()
         }
         
@@ -145,7 +141,6 @@ class CameraFilterHandler {
         whiteningFilter.biasVector = zeroVector
         
         guard let whiteSpecks = whiteningFilter.outputImage else {
-            print("Error generating white specs")
             return CIImage()
         }
         
@@ -154,7 +149,6 @@ class CameraFilterHandler {
         speckCompositor.backgroundImage = image
 
         guard let speckledImage = speckCompositor.outputImage else {
-            print("Error generating whiteSpecks")
             return CIImage()
         }
         
@@ -168,7 +162,6 @@ class CameraFilterHandler {
         colorInvertFilter.inputImage = image
         
         guard let colorInvertedImage = colorInvertFilter.outputImage else {
-            print("Error generating colorInvertImage")
             return CIImage()
         }
         
@@ -182,7 +175,6 @@ class CameraFilterHandler {
         colorClampFilter.maxComponents = CIVector(x: 1, y: 0.3, z: 0.3, w: 1)
 
         guard let colorClampedImage = colorClampFilter.outputImage else {
-            print("Error generating colorClampedImage")
             return CIImage()
         }
 
@@ -195,7 +187,6 @@ class CameraFilterHandler {
         bloomFilter.intensity = 0.8
         
         guard let bloomedImage = bloomFilter.outputImage else {
-            print("Error generating bloomedImage")
             return CIImage()
         }
         
@@ -207,7 +198,6 @@ class CameraFilterHandler {
         noirFilter.inputImage = image
         
         guard let noiredImage = noirFilter.outputImage else {
-            print("Error generating bloomedImage")
             return CIImage()
         }
         
@@ -221,7 +211,6 @@ class CameraFilterHandler {
         blinkFilter.maxComponents = CIVector(x: 1, y: 1, z: 1, w: CGFloat.random(in: 0...0.5))
 
         guard let blinkedImage = blinkFilter.outputImage else {
-            print("Error generating blinkedImage")
             return CIImage()
         }
         
@@ -239,7 +228,6 @@ class CameraFilterHandler {
             w: CGFloat.random(in: 0...1)
         )
         guard var colorGlitchedImage1 = colorGlitchFilter.outputImage else {
-            print("Error generating colorGlitchedImage1")
             return CIImage()
         }
         
@@ -251,7 +239,6 @@ class CameraFilterHandler {
             w: CGFloat.random(in: 0...1)
         )
         guard var colorGlitchedImage2 = colorGlitchFilter.outputImage else {
-            print("Error generating colorGlitchedImage2")
             return CIImage()
         }
         
@@ -263,7 +250,6 @@ class CameraFilterHandler {
         additionCompositingFilter.backgroundImage = image
         
         guard let prefinalImage = additionCompositingFilter.outputImage else {
-            print("Error generating prefinalImage")
             return CIImage()
         }
         
@@ -271,7 +257,6 @@ class CameraFilterHandler {
         additionCompositingFilter.backgroundImage = prefinalImage
         
         guard let finalImage = additionCompositingFilter.outputImage else {
-            print("Error generating finalImage")
             return CIImage()
         }
         
@@ -284,7 +269,6 @@ class CameraFilterHandler {
         pixellateFilter.scale = Float.random(in: Float(8*intensity)...Float(40*intensity))
         
         guard let pixellatedImage = pixellateFilter.outputImage else {
-            print("Error generating pixellatedImage")
             return CIImage()
         }
         
@@ -304,7 +288,6 @@ class CameraFilterHandler {
     private func getNoiseImage() -> CIImage {
         let noiseFilter = CIFilter.randomGenerator()
         guard let noiseImage = noiseFilter.outputImage else {
-            print("Error generating noiseImage")
             return CIImage()
         }
         
@@ -321,7 +304,6 @@ class CameraFilterHandler {
         overCompostingFilter.backgroundImage = backImage
         
         guard let stackedImage = overCompostingFilter.outputImage else {
-            print("Error generating stackedImage")
             return CIImage()
         }
         
