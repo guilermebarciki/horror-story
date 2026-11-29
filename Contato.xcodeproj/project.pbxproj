@@ -23,7 +23,6 @@
 		0CB34C10283321860046F4DC /* SpeechRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB34C0F283321860046F4DC /* SpeechRecognizer.swift */; };
 		0CB34C132833CCDF0046F4DC /* NoiseSoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB34C122833CCDF0046F4DC /* NoiseSoundPlayer.swift */; };
 		B213EA09283668920099BF6D /* CameraView+HeadTracking.swift in Sources */ = {isa = PBXBuildFile; fileRef = B213EA08283668920099BF6D /* CameraView+HeadTracking.swift */; };
-		B21F17982831BF660048D58D /* RealityKitTestViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B21F17972831BF660048D58D /* RealityKitTestViewController.swift */; };
 		B21F179A2831CAB00048D58D /* som1.wav in Resources */ = {isa = PBXBuildFile; fileRef = B21F17992831CAB00048D58D /* som1.wav */; };
 		B21F17A0283297930048D58D /* HorrorSceneTest.rcproject in Sources */ = {isa = PBXBuildFile; fileRef = B21F179F2832978B0048D58D /* HorrorSceneTest.rcproject */; };
 		B21F17F428332E7E0048D58D /* cala boca eu te odeio.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B21F17EE28332E7C0048D58D /* cala boca eu te odeio.mp3 */; };
@@ -49,7 +48,6 @@
 		B27E57E3283C6F1C0078808E /* Espirito artomentado 1_1.wav in Resources */ = {isa = PBXBuildFile; fileRef = B27E57E2283C6F1C0078808E /* Espirito artomentado 1_1.wav */; };
 		B2F2590B283B02B90087F4C3 /* HeadphoneOnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2F2590A283B02B90087F4C3 /* HeadphoneOnboardingView.swift */; };
 		B2F25931283C2EBE0087F4C3 /* DistanceIntensityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2F25930283C2EBE0087F4C3 /* DistanceIntensityManager.swift */; };
-		B39142E92832B1C200BDBD89 /* SpeechRecognizerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B39142E82832B1C200BDBD89 /* SpeechRecognizerViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -71,7 +69,6 @@
 		0CB34C0F283321860046F4DC /* SpeechRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognizer.swift; sourceTree = "<group>"; };
 		0CB34C122833CCDF0046F4DC /* NoiseSoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoiseSoundPlayer.swift; sourceTree = "<group>"; };
 		B213EA08283668920099BF6D /* CameraView+HeadTracking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CameraView+HeadTracking.swift"; sourceTree = "<group>"; };
-		B21F17972831BF660048D58D /* RealityKitTestViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealityKitTestViewController.swift; sourceTree = "<group>"; };
 		B21F17992831CAB00048D58D /* som1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = som1.wav; sourceTree = "<group>"; };
 		B21F179F2832978B0048D58D /* HorrorSceneTest.rcproject */ = {isa = PBXFileReference; lastKnownFileType = file.rcproject; path = HorrorSceneTest.rcproject; sourceTree = "<group>"; };
 		B21F17EE28332E7C0048D58D /* cala boca eu te odeio.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "cala boca eu te odeio.mp3"; sourceTree = "<group>"; };
@@ -97,7 +94,6 @@
 		B27E57E2283C6F1C0078808E /* Espirito artomentado 1_1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Espirito artomentado 1_1.wav"; sourceTree = "<group>"; };
 		B2F2590A283B02B90087F4C3 /* HeadphoneOnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadphoneOnboardingView.swift; sourceTree = "<group>"; };
 		B2F25930283C2EBE0087F4C3 /* DistanceIntensityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DistanceIntensityManager.swift; sourceTree = "<group>"; };
-		B39142E82832B1C200BDBD89 /* SpeechRecognizerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognizerViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -136,9 +132,7 @@
 				0C0EF1362822AF560067416B /* AppDelegate.swift */,
 				0C0EF1382822AF560067416B /* SceneDelegate.swift */,
 				0C0EF13A2822AF560067416B /* ViewController.swift */,
-				B39142E82832B1C200BDBD89 /* SpeechRecognizerViewController.swift */,
 				B21F179F2832978B0048D58D /* HorrorSceneTest.rcproject */,
-				B21F17972831BF660048D58D /* RealityKitTestViewController.swift */,
 				B21F17992831CAB00048D58D /* som1.wav */,
 				B21F17F128332E7D0048D58D /* bebe chorando.mp3 */,
 				B21F17EF28332E7C0048D58D /* bebe curto.mp3 */,
@@ -377,12 +371,10 @@
 				0CB34C10283321860046F4DC /* SpeechRecognizer.swift in Sources */,
 				0C4CDFDD2837C55B00A7D670 /* ARCameraGeometryManager.swift in Sources */,
 				0C4CDFEA283B0A2500A7D670 /* StoryTextOverlayView.swift in Sources */,
-				B39142E92832B1C200BDBD89 /* SpeechRecognizerViewController.swift in Sources */,
 				0C0EF1392822AF560067416B /* SceneDelegate.swift in Sources */,
 				0CB34C132833CCDF0046F4DC /* NoiseSoundPlayer.swift in Sources */,
 				B213EA09283668920099BF6D /* CameraView+HeadTracking.swift in Sources */,
 				0C4CDFE42837DD0100A7D670 /* OnboardingWarningView.swift in Sources */,
-				B21F17982831BF660048D58D /* RealityKitTestViewController.swift in Sources */,
 				B2F2590B283B02B90087F4C3 /* HeadphoneOnboardingView.swift in Sources */,
 				B21F17A0283297930048D58D /* HorrorSceneTest.rcproject in Sources */,
 			);
