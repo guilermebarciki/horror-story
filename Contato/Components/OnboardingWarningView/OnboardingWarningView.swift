@@ -38,6 +38,22 @@ class OnboardingWarningView: UIView {
         return uiImageView
     }()
     
+    private lazy var scrollView: UIScrollView = {
+        let uiScrollView = UIScrollView()
+        uiScrollView.alwaysBounceVertical = false
+        uiScrollView.translatesAutoresizingMaskIntoConstraints = false
+        return uiScrollView
+    }()
+    
+    private lazy var contentStack: UIStackView = {
+        let stack = UIStackView(arrangedSubviews: [mainText, healthWarningText, conditionsText])
+        stack.axis = .vertical
+        stack.spacing = 22
+        stack.arrangedSubviews.forEach { $0.setContentCompressionResistancePriority(.required, for: .vertical) }
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        return stack
+    }()
+    
     private lazy var mainText: UILabel = {
         let uiLabel = UILabel()
         uiLabel.font = UIFont.systemFont(ofSize: 15, weight: .regular)
@@ -48,8 +64,39 @@ class OnboardingWarningView: UIView {
         
         As consequências causadas pelo uso deste aplicativo são de sua total responsabilidade. Leia os termos abaixo e aceite as condições para continuar.
         """
-        uiLabel.translatesAutoresizingMaskIntoConstraints = false
         uiLabel.numberOfLines = 0
+        return uiLabel
+    }()
+    
+    private lazy var healthWarningText: UILabel = {
+        let uiLabel = UILabel()
+        uiLabel.numberOfLines = 0
+        
+        let body = UIFont.systemFont(ofSize: 15, weight: .regular)
+        let heading = UIFont.systemFont(ofSize: 15, weight: .bold)
+        let text = NSMutableAttributedString()
+        func section(_ title: String, _ content: String, last: Bool = false) {
+            text.append(NSAttributedString(string: title + "\n", attributes: [
+                .font: heading, .foregroundColor: UIColor.systemYellow
+            ]))
+            text.append(NSAttributedString(string: content + (last ? "" : "\n\n"), attributes: [
+                .font: body, .foregroundColor: UIColor.label
+            ]))
+        }
+        section(
+            "Sensibilidade à luz",
+            "A experiência usa efeitos que piscam, alternam cores e invertem a imagem da câmera. Isso pode causar crises em pessoas com fotossensibilidade ou epilepsia. Se sentir tontura, mal-estar ou desconforto, toque em \"Encerrar\" ou feche o aplicativo."
+        )
+        section(
+            "Conteúdo de terror",
+            "Há sons altos e repentinos, vozes e imagens perturbadoras. Use fones de ouvido com o volume moderado. Não recomendado para crianças, gestantes ou pessoas sensíveis a sustos."
+        )
+        section(
+            "Segurança",
+            "A câmera ficará ativa e a experiência acontece ao seu redor. Olhe ao redor e não ande olhando para a tela. Use em um local seguro, plano e livre de obstáculos, longe de escadas, ruas e trânsito.",
+            last: true
+        )
+        uiLabel.attributedText = text
         return uiLabel
     }()
     
@@ -62,10 +109,10 @@ class OnboardingWarningView: UIView {
         • Não armazenamos seus dados pessoais
         • Não armazenamos sua localização
         • Não armazenamos imagens e gravações
+        • A fala é usada só para reconhecer a frase que inicia o contato
         • Não nos responsabilizamos pela sua segurança psicológica
         """
         uiLabel.textColor = .secondaryLabel
-        uiLabel.translatesAutoresizingMaskIntoConstraints = false
         uiLabel.numberOfLines = 0
         return uiLabel
     }()
@@ -127,8 +174,8 @@ class OnboardingWarningView: UIView {
         addPopupViewStrokes()
         popupView.addSubview(warningLabel)
         popupView.addSubview(warningIcon)
-        popupView.addSubview(mainText)
-        popupView.addSubview(conditionsText)
+        popupView.addSubview(scrollView)
+        scrollView.addSubview(contentStack)
         popupView.addSubview(notAcceptButton)
         popupView.addSubview(acceptButton)
     }
@@ -177,19 +224,23 @@ class OnboardingWarningView: UIView {
         setupPopupViewConstraints()
         setupWarningLabelConstraints()
         setupWarningIconConstraints()
-        setupMainTextConstraints()
-        setupConditionsTextConstraints()
+        setupScrollViewConstraints()
         setupNotAcceptButtonConstraints()
         setupAcceptButtonConstraints()
     }
     
     private func setupPopupViewConstraints() {
+        // A altura acompanha o conteúdo; em telas pequenas o texto rola.
+        let fitContent = popupView.heightAnchor.constraint(equalTo: contentStack.heightAnchor, constant: 66 + 68 + 30)
+        fitContent.priority = .defaultHigh
         let popupViewConstraints: [NSLayoutConstraint] = [
             popupView.centerXAnchor.constraint(equalTo: self.centerXAnchor),
-            popupView.centerYAnchor.constraint(equalTo: self.centerYAnchor),
+            popupView.centerYAnchor.constraint(equalTo: self.safeAreaLayoutGuide.centerYAnchor),
             popupView.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 20),
             popupView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -20),
-            popupView.heightAnchor.constraint(greaterThanOrEqualToConstant: 521)
+            popupView.topAnchor.constraint(greaterThanOrEqualTo: self.safeAreaLayoutGuide.topAnchor, constant: 12),
+            popupView.bottomAnchor.constraint(lessThanOrEqualTo: self.safeAreaLayoutGuide.bottomAnchor, constant: -12),
+            fitContent
         ]
         NSLayoutConstraint.activate(popupViewConstraints)
     }
@@ -210,25 +261,20 @@ class OnboardingWarningView: UIView {
         NSLayoutConstraint.activate(warningIconConstraints)
     }
     
-    private func setupMainTextConstraints() {
-        let mainTextConstraints: [NSLayoutConstraint] = [
-            mainText.centerXAnchor.constraint(equalTo: popupView.centerXAnchor),
-            mainText.topAnchor.constraint(equalTo: popupView.topAnchor, constant: 81),
-            mainText.leadingAnchor.constraint(equalTo: popupView.leadingAnchor, constant: 13),
-            mainText.trailingAnchor.constraint(equalTo: popupView.trailingAnchor, constant: -13),
+    private func setupScrollViewConstraints() {
+        let scrollViewConstraints: [NSLayoutConstraint] = [
+            scrollView.topAnchor.constraint(equalTo: popupView.topAnchor, constant: 66),
+            scrollView.bottomAnchor.constraint(equalTo: popupView.bottomAnchor, constant: -68),
+            scrollView.leadingAnchor.constraint(equalTo: popupView.leadingAnchor, constant: 13),
+            scrollView.trailingAnchor.constraint(equalTo: popupView.trailingAnchor, constant: -13),
+            
+            contentStack.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor, constant: 15),
+            contentStack.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor, constant: -15),
+            contentStack.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor),
+            contentStack.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor),
+            contentStack.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor),
         ]
-        NSLayoutConstraint.activate(mainTextConstraints)
-    }
-    
-    private func setupConditionsTextConstraints() {
-        let conditionsTextConstraints: [NSLayoutConstraint] = [
-            conditionsText.centerXAnchor.constraint(equalTo: popupView.centerXAnchor),
-            conditionsText.topAnchor.constraint(equalTo: mainText.bottomAnchor, constant: 30),
-            conditionsText.leadingAnchor.constraint(equalTo: popupView.leadingAnchor, constant: 13),
-            conditionsText.trailingAnchor.constraint(equalTo: popupView.trailingAnchor, constant: -13),
-            conditionsText.bottomAnchor.constraint(equalTo: popupView.bottomAnchor, constant: -92),
-        ]
-        NSLayoutConstraint.activate(conditionsTextConstraints)
+        NSLayoutConstraint.activate(scrollViewConstraints)
     }
     
     private func setupNotAcceptButtonConstraints() {
