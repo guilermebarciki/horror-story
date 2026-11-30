@@ -29,10 +29,6 @@ class CameraFilterHandler {
         }
         
         if intensity >= 0.7 {
-            let randValue = Int.random(in: 0...1)
-            if randValue == 1 {
-                intensityFilters.append(.colorInvert)
-            }
             intensityFilters.append(.sepiaTone)
             intensityFilters.append(.redIncrease)
             intensityFilters.append(.darkScratches)
@@ -90,7 +86,7 @@ class CameraFilterHandler {
         let verticalScale = CGAffineTransform(scaleX: CGFloat.random(in: 0...1.5), y: CGFloat.random(in: 20...25))
         let transformedNoise = noiseImage.transformed(by: verticalScale)
         
-        let darkenVector = CIVector(x: CGFloat.random(in: 2...4), y: 0, z: 0, w: 0)
+        let darkenVector = CIVector(x: CGFloat.random(in: 1...2), y: 0, z: 0, w: 0)
         let darkenBias = CIVector(x: 0, y: 1, z: 1, w: 1)
         
         let darkeningFilter = CIFilter.colorMatrix()
@@ -208,7 +204,7 @@ class CameraFilterHandler {
         let blinkFilter = CIFilter.colorClamp()
         blinkFilter.inputImage = image
         blinkFilter.minComponents = CIVector(x: 0, y: 0, z: 0, w: 0)
-        blinkFilter.maxComponents = CIVector(x: 1, y: 1, z: 1, w: CGFloat.random(in: 0...0.5))
+        blinkFilter.maxComponents = CIVector(x: 1, y: 1, z: 1, w: CGFloat.random(in: 0.6...1))
 
         guard let blinkedImage = blinkFilter.outputImage else {
             return CIImage()
@@ -222,10 +218,10 @@ class CameraFilterHandler {
         colorGlitchFilter.inputImage = image
         colorGlitchFilter.minComponents = CIVector(x: 0, y: 0, z: 0, w: 0)
         colorGlitchFilter.maxComponents = CIVector(
-            x: CGFloat.random(in: 0...1),
-            y: CGFloat.random(in: 0...1),
-            z: CGFloat.random(in: 0...1),
-            w: CGFloat.random(in: 0...1)
+            x: CGFloat.random(in: 0.3...0.7),
+            y: CGFloat.random(in: 0.3...0.7),
+            z: CGFloat.random(in: 0.3...0.7),
+            w: CGFloat.random(in: 0.3...0.7)
         )
         guard var colorGlitchedImage1 = colorGlitchFilter.outputImage else {
             return CIImage()
@@ -233,17 +229,17 @@ class CameraFilterHandler {
         
         colorGlitchFilter.minComponents = CIVector(x: 0, y: 0, z: 0, w: 0)
         colorGlitchFilter.maxComponents = CIVector(
-            x: CGFloat.random(in: 0...1),
-            y: CGFloat.random(in: 0...1),
-            z: CGFloat.random(in: 0...1),
-            w: CGFloat.random(in: 0...1)
+            x: CGFloat.random(in: 0.3...0.7),
+            y: CGFloat.random(in: 0.3...0.7),
+            z: CGFloat.random(in: 0.3...0.7),
+            w: CGFloat.random(in: 0.3...0.7)
         )
         guard var colorGlitchedImage2 = colorGlitchFilter.outputImage else {
             return CIImage()
         }
         
-        colorGlitchedImage1 = colorGlitchedImage1.transformed(by: CGAffineTransform(scaleX: 1.1, y: 1)).transformed(by: CGAffineTransform(translationX: CGFloat.random(in: (-120)...(-30)), y: 0))
-        colorGlitchedImage2 = colorGlitchedImage2.transformed(by: CGAffineTransform(scaleX: 1.1, y: 1)).transformed(by: CGAffineTransform(translationX: CGFloat.random(in: (-120)...(-30)), y: 0))
+        colorGlitchedImage1 = colorGlitchedImage1.transformed(by: CGAffineTransform(scaleX: 1.1, y: 1)).transformed(by: CGAffineTransform(translationX: CGFloat.random(in: (-40)...(-10)), y: 0))
+        colorGlitchedImage2 = colorGlitchedImage2.transformed(by: CGAffineTransform(scaleX: 1.1, y: 1)).transformed(by: CGAffineTransform(translationX: CGFloat.random(in: (-40)...(-10)), y: 0))
         
         let additionCompositingFilter = CIFilter.additionCompositing()
         additionCompositingFilter.inputImage = colorGlitchedImage1
@@ -266,7 +262,7 @@ class CameraFilterHandler {
     private func applyPixellateFilter(to image: CIImage) -> CIImage {
         let pixellateFilter = CIFilter.pixellate()
         pixellateFilter.inputImage = image
-        pixellateFilter.scale = Float.random(in: Float(8*intensity)...Float(40*intensity))
+        pixellateFilter.scale = Float.random(in: Float(4*intensity)...Float(16*intensity))
         
         guard let pixellatedImage = pixellateFilter.outputImage else {
             return CIImage()
