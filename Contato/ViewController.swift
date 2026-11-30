@@ -188,7 +188,7 @@ class ViewController: UIViewController, SpeechRecognizerDelegate {
             let camera = CameraView(
                 frame: self.view.bounds,
                 cameraMode: .ar,
-                automaticallyConfigureSession: true
+                automaticallyConfigureSession: false
             )
             camera.translatesAutoresizingMaskIntoConstraints = false
             camera.onSessionFailure = { [weak self] _ in

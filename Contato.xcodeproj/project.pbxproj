@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		E0A0000201A0000030CC01 /* FullScreenMessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A0000202A0000030CC01 /* FullScreenMessageView.swift */; };
 		E0A0000101A0000030CC01 /* PermissionsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A0000102A0000030CC01 /* PermissionsManager.swift */; };
+		D0A0000A2A0000020000BB01 /* RadarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A0000B2A0000020000BB01 /* RadarView.swift */; };
 		D0A000012A0000020000BB01 /* HorrorScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A000022A0000020000BB01 /* HorrorScene.swift */; };
 		D0A000032A0000020000BB01 /* Ghost_3d-inktober2019.usdz in Resources */ = {isa = PBXBuildFile; fileRef = D0A000042A0000020000BB01 /* Ghost_3d-inktober2019.usdz */; };
 		D0A000052A0000020000BB01 /* Audio 20_1.wav in Resources */ = {isa = PBXBuildFile; fileRef = D0A000062A0000020000BB01 /* Audio 20_1.wav */; };
@@ -46,6 +47,7 @@
 /* Begin PBXFileReference section */
 		E0A0000202A0000030CC01 /* FullScreenMessageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullScreenMessageView.swift; sourceTree = "<group>"; };
 		E0A0000102A0000030CC01 /* PermissionsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsManager.swift; sourceTree = "<group>"; };
+		D0A0000B2A0000020000BB01 /* RadarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadarView.swift; sourceTree = "<group>"; };
 		D0A000022A0000020000BB01 /* HorrorScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HorrorScene.swift; sourceTree = "<group>"; };
 		D0A000042A0000020000BB01 /* Ghost_3d-inktober2019.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = "Ghost_3d-inktober2019.usdz"; sourceTree = "<group>"; };
 		D0A000062A0000020000BB01 /* Audio 20_1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Audio 20_1.wav"; sourceTree = "<group>"; };
@@ -114,6 +116,7 @@
 			isa = PBXGroup;
 			children = (
 				D0A000022A0000020000BB01 /* HorrorScene.swift */,
+				D0A0000B2A0000020000BB01 /* RadarView.swift */,
 				D0A000042A0000020000BB01 /* Ghost_3d-inktober2019.usdz */,
 				D0A000062A0000020000BB01 /* Audio 20_1.wav */,
 			);
@@ -362,6 +365,7 @@
 				E0A0000201A0000030CC01 /* FullScreenMessageView.swift in Sources */,
 				E0A0000101A0000030CC01 /* PermissionsManager.swift in Sources */,
 				D0A000012A0000020000BB01 /* HorrorScene.swift in Sources */,
+				D0A0000A2A0000020000BB01 /* RadarView.swift in Sources */,
 				0CB34C082833178A0046F4DC /* CameraView.swift in Sources */,
 				0C4CDFED283BBE7F00A7D670 /* StoryProgress.swift in Sources */,
 				0C4CDFE6283830B300A7D670 /* UIControl+.swift in Sources */,

@@ -9,6 +9,7 @@ import RealityKit
 import CoreImage
 import UIKit
 import ARKit
+import Combine
 
 class CameraView: ARView, ARSessionDelegate {
     private var filtersCIContext: CIContext?
@@ -17,6 +18,9 @@ class CameraView: ARView, ARSessionDelegate {
     private(set) var entities = [Entity]()
     private lazy var horrorScene = HorrorScene(arView: self)
     private var hasStartedHorror = false
+    private let radarView = RadarView()
+    private var radarSubscription: Cancellable?
+    private var isRadarVisible = false
     
     /// Chamado quando a sessão de AR falha (câmera indisponível, erro do sensor etc.).
     var onSessionFailure: ((Error) -> Void)?
@@ -48,6 +52,11 @@ class CameraView: ARView, ARSessionDelegate {
         horrorScene.onStarted = { [weak self] in
             self?.sceneDidStart()
         }
+        configureSession()
+        radarView.alpha = 0
+        radarView.frame = bounds
+        radarView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        addSubview(radarView)
     }
     
     @MainActor required dynamic init?(coder decoder: NSCoder) {
@@ -58,6 +67,20 @@ class CameraView: ARView, ARSessionDelegate {
         fatalError("init(frame:) has not been implemented")
     }
     
+    // MARK: - Sessão de AR
+
+    /// Rastreamento com plano horizontal (onde a cena é ancorada) e, em aparelhos com LiDAR,
+    /// malha do ambiente usada para ocultar os fantasmas que ficam atrás de paredes e móveis.
+    private func configureSession() {
+        let configuration = ARWorldTrackingConfiguration()
+        configuration.planeDetection = [.horizontal]
+        if ARWorldTrackingConfiguration.supportsSceneReconstruction(.mesh) {
+            configuration.sceneReconstruction = .mesh
+            environment.sceneUnderstanding.options.insert(.occlusion)
+        }
+        session.run(configuration)
+    }
+
     // MARK: - Ciclo de vida
     
     func startHeadTracking() {
@@ -74,6 +97,10 @@ class CameraView: ARView, ARSessionDelegate {
     func teardown() {
         headTrackingManager?.stop()
         horrorScene.stop()
+        radarSubscription?.cancel()
+        radarSubscription = nil
+        radarView.alpha = 0
+        isRadarVisible = false
         removeAllFilters()
         entities.removeAll()
         hasStartedHorror = false
@@ -96,6 +123,30 @@ class CameraView: ARView, ARSessionDelegate {
         entities = horrorScene.ghosts
         for entity in entities {
             changeEntityColor(entity, color: UIColor(red: 0, green: 0, blue: 0, alpha: 0.25))
+        }
+        radarSubscription = scene.subscribe(to: SceneEvents.Update.self) { [weak self] _ in
+            self?.updateRadar()
+        }
+    }
+
+    // MARK: - Radar
+
+    /// Com o celular paralelo ao chão (câmera olhando para baixo) mostra o radar.
+    /// Margens diferentes para ligar e desligar evitam que ele fique piscando.
+    private func updateRadar() {
+        let forward = -SIMD3<Float>(
+            cameraTransform.matrix.columns.2.x,
+            cameraTransform.matrix.columns.2.y,
+            cameraTransform.matrix.columns.2.z
+        )
+        let threshold: Float = isRadarVisible ? -0.7 : -0.85
+        let shouldShow = forward.y < threshold
+        if shouldShow != isRadarVisible {
+            isRadarVisible = shouldShow
+            UIView.animate(withDuration: 0.35) { self.radarView.alpha = shouldShow ? 1 : 0 }
+        }
+        if isRadarVisible {
+            radarView.blips = horrorScene.radarBlips()
         }
     }
     
@@ -137,8 +188,9 @@ class CameraView: ARView, ARSessionDelegate {
     // MARK: - Pós-processamento
     
     private func postProcessARViewFrames(context: ARView.PostProcessContext) {
-        if let currentFrame = self.session.currentFrame, !entities.isEmpty {
-            let distanceManager = DistanceIntensityManager(camera: currentFrame.camera, entities: entities)
+        let visibleEntities = entities.filter { $0.isEnabled }
+        if let currentFrame = self.session.currentFrame, !visibleEntities.isEmpty {
+            let distanceManager = DistanceIntensityManager(camera: currentFrame.camera, entities: visibleEntities)
             filterHandler.intensity = CGFloat(distanceManager.getHighestValue())
         }
         

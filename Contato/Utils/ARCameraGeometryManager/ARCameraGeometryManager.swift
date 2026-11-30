@@ -22,7 +22,8 @@ class ARCameraGeometryManager {
             y: camera.transform.columns.3.y,
             z: camera.transform.columns.3.z
         )
-        entityPosition = entity.position(relativeTo: nil)
+        let bounds = entity.visualBounds(relativeTo: nil)
+        entityPosition = bounds.isEmpty ? entity.position(relativeTo: nil) : bounds.center
 
         let userPointingDirection = SIMD3<Float>(
             x: -camera.transform.columns.2.x,
@@ -62,14 +63,19 @@ class ARCameraGeometryManager {
         return entityDistanceFromUser
     }
     
+    /// Perto do usuário o efeito vale mesmo sem olhar para o fantasma
+    /// (câmera baixa, de lado ou de costas): 0 a 3 m, de 0 a 1.
+    private static let proximityRange: Float = 3
+
     func getPointingAtEntityIntensity() -> Float {
-        if !checkIfIsPointingAtEntity() {
-            return 0
-        }
+        let proximity = max(0, min(1, 1 - entityDistanceFromUser / Self.proximityRange))
         
         if entityDistanceFromUser <= 1 {
             return 1.0
         }
-        return entityDistanceFromUser - entityDistanceFromDirectionRepresentationPos
+        if !checkIfIsPointingAtEntity() {
+            return proximity
+        }
+        return max(proximity, entityDistanceFromUser - entityDistanceFromDirectionRepresentationPos)
     }
 }
